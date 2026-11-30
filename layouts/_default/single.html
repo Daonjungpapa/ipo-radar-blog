@@ -151,8 +151,18 @@
               {{- $rendered = $rebuilt -}}
             {{- end -}}
           {{- end -}}
+          {{- $hasFeedback := or (strings.Contains $rendered "POST_LISTING_FEEDBACK_END") (strings.Contains $rendered "id=\"post-listing-feedback\"") -}}
+          {{- $replayInjected := false -}}
+          {{- if and $isPost (not $isTender) (strings.Contains $rendered "<!-- POST_LISTING_FEEDBACK_END -->") -}}
+            {{- $replayHtml := partial "ipo-intraday-replay.html" (dict "mode" "post" "page" . "fb" $fb "meta" $meta "hasFeedback" true) -}}
+            {{- $rendered = replace $rendered "<!-- POST_LISTING_FEEDBACK_END -->" (printf "<!-- POST_LISTING_FEEDBACK_END -->%s" $replayHtml) 1 -}}
+            {{- $replayInjected = true -}}
+          {{- end -}}
           {{ $rendered | safeHTML }}
         </div>
+        {{- if and $isPost (not $isTender) (not $replayInjected) -}}
+          {{ partial "ipo-intraday-replay.html" (dict "mode" "post" "page" . "fb" $fb "meta" $meta "hasFeedback" $hasFeedback) }}
+        {{- end -}}
         {{- if and (not $isPost) (eq $baseName "about") }}
         {{ partial "operations-note.html" . }}
         {{- end }}

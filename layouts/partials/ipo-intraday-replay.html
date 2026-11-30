@@ -1,0 +1,718 @@
+{{- /*
+  IPO Intraday Replay & Volume Flow Partial
+  Usage:
+    1) Post mount:
+       {{ partial "ipo-intraday-replay.html" (dict "mode" "post" "page" . "fb" $fb "meta" $meta "hasFeedback" $hasFeedback) }}
+    2) Scorecard modal shell:
+       {{ partial "ipo-intraday-replay.html" (dict "mode" "modal" "page" .) }}
+*/ -}}
+{{- $mode := .mode | default "post" -}}
+{{- $indexUrl := "data/ipo_intraday_index.json" | relURL -}}
+
+{{- /* Scoped widget CSS (synced with design_system/components.css, tokens.css variables) */ -}}
+<style id="ipo-intraday-replay-css">
+.ipo-replay-section {
+  margin: 22px 0 26px;
+  min-height: 460px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.ipo-replay-section[hidden] {
+  display: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+}
+.ipo-replay-section.is-empty {
+  min-height: 0;
+}
+.ipo-replay-card {
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--border, #E1E6E4);
+  border-radius: var(--radius-lg, 14px);
+  padding: 18px;
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(6, 42, 46, 0.05));
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.ipo-replay-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px 14px;
+  margin-bottom: 12px;
+}
+.ipo-replay-title-wrap {
+  min-width: 0;
+  flex: 1 1 220px;
+}
+.ipo-replay-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.ipo-replay-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill, 999px);
+  font-family: var(--font-body, sans-serif);
+}
+.ipo-replay-badge.is-live {
+  background: var(--primary-soft, #E6F4F2);
+  color: var(--primary, #0B7A75);
+  border: 1px solid var(--emerald-border, #A7DBD6);
+}
+.ipo-replay-badge.is-fallback {
+  background: var(--accent-soft, #FDF4D8);
+  color: var(--accent-ink, #7A4F00);
+  border: 1px solid var(--gold-border, #F2D785);
+}
+.ipo-replay-badge.is-shape {
+  background: var(--surface-alt, #EFF2F0);
+  color: var(--muted, #50605F);
+  font-family: var(--font-num, monospace);
+  border: 1px solid var(--border, #E1E6E4);
+}
+.ipo-replay-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink, #062A2E);
+  line-height: 1.35;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+.ipo-replay-code,
+.ipo-replay-date {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted, #50605F);
+  font-family: var(--font-num, monospace);
+}
+.ipo-replay-offer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 6px 11px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--surface-alt, #EFF2F0);
+  border: 1px solid var(--border, #E1E6E4);
+  flex-shrink: 0;
+}
+.ipo-replay-offer-lbl {
+  font-size: 10.5px;
+  color: var(--muted, #50605F);
+  font-weight: 600;
+}
+.ipo-replay-offer-val {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink, #062A2E);
+  font-family: var(--font-num, monospace);
+}
+
+/* HUD */
+.ipo-replay-hud {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg, #F7F8F6);
+  border: 1px solid var(--border, #E1E6E4);
+  margin-bottom: 12px;
+}
+.ipo-hud-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ipo-hud-lbl {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted, #50605F);
+  white-space: nowrap;
+}
+.ipo-hud-val {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink, #062A2E);
+  font-family: var(--font-num, monospace);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ipo-hud-val.is-up,
+.ipo-tt-ret.is-up,
+.ipo-tt-grid b.is-up,
+.ipo-ohlc-stat strong.is-up {
+  color: var(--up, #E5303B);
+}
+.ipo-hud-val.is-down,
+.ipo-tt-ret.is-down,
+.ipo-tt-grid b.is-down,
+.ipo-ohlc-stat strong.is-down {
+  color: var(--down, #2463EB);
+}
+.ipo-hud-val.is-playing::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--up, #E5303B);
+  margin-right: 5px;
+  vertical-align: middle;
+  animation: ipoReplayPulse 1.1s infinite ease-in-out;
+}
+@keyframes ipoReplayPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+/* Modebar */
+.ipo-replay-modebar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ipo-seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--surface-alt, #EFF2F0);
+  border: 1px solid var(--border, #E1E6E4);
+  max-width: 100%;
+}
+.ipo-seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted, #50605F);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  min-height: 30px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.ipo-seg-btn.is-active {
+  background: var(--surface, #FFFFFF);
+  color: var(--primary, #0B7A75);
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.08));
+}
+.ipo-seg-btn.is-disabled,
+.ipo-seg-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Canvas Stage & Tooltip */
+.ipo-replay-stage {
+  position: relative;
+  width: 100%;
+  min-height: 290px;
+  border-radius: var(--radius-md, 10px);
+  border: 1px solid var(--border, #E1E6E4);
+  background: var(--surface, #FFFFFF);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.ipo-replay-stage.is-summary-stage {
+  min-height: 200px;
+}
+.ipo-replay-canvas {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+}
+.ipo-replay-tooltip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  min-width: 158px;
+  max-width: 210px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--border-strong, #C5CFCC);
+  box-shadow: var(--shadow-md, 0 12px 30px -16px rgba(6, 42, 46, 0.25));
+  font-size: 11.5px;
+  color: var(--text, #0E1A1C);
+}
+.ipo-tt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid var(--border, #E1E6E4);
+  font-family: var(--font-num, monospace);
+}
+.ipo-tt-ret {
+  font-weight: 800;
+}
+.ipo-tt-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 10px;
+  align-items: center;
+}
+.ipo-tt-grid span {
+  color: var(--muted, #50605F);
+  font-size: 11px;
+}
+.ipo-tt-grid b {
+  text-align: right;
+  font-family: var(--font-num, monospace);
+  font-weight: 700;
+}
+
+/* Relative Turnover Gauge */
+.ipo-turnover-bar-wrap {
+  padding: 10px 12px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg, #F7F8F6);
+  border: 1px solid var(--border, #E1E6E4);
+  margin-bottom: 12px;
+}
+.ipo-turnover-bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.ipo-turnover-lbl {
+  color: var(--text-body, #1E2E30);
+  font-weight: 700;
+}
+.ipo-turnover-sub {
+  color: var(--muted, #50605F);
+  font-weight: 500;
+  font-size: 11px;
+}
+.ipo-turnover-val {
+  font-family: var(--font-num, monospace);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--primary, #0B7A75);
+}
+.ipo-turnover-track {
+  position: relative;
+  height: 10px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--surface-alt, #EFF2F0);
+  border: 1px solid var(--border, #E1E6E4);
+  overflow: hidden;
+}
+.ipo-turnover-fill {
+  height: 100%;
+  border-radius: var(--radius-pill, 999px);
+  background: linear-gradient(90deg, var(--primary, #0B7A75), var(--accent, #E0A100));
+  transition: width 0.12s linear;
+}
+.ipo-turnover-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 10px;
+  font-family: var(--font-num, monospace);
+  color: var(--subtle, #6E7F7D);
+}
+
+/* Playback Controls */
+.ipo-replay-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ipo-ctrl-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ipo-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong, #C5CFCC);
+  background: var(--surface, #FFFFFF);
+  color: var(--ink, #062A2E);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ipo-ctrl-btn.is-primary {
+  background: var(--primary, #0B7A75);
+  border-color: var(--primary, #0B7A75);
+  color: var(--primary-ink, #FFFFFF);
+}
+.ipo-speed-group {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: auto;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--surface-alt, #EFF2F0);
+  border: 1px solid var(--border, #E1E6E4);
+}
+.ipo-speed-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted, #50605F);
+  font-family: var(--font-num, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 34px;
+  min-height: 30px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ipo-speed-btn.is-active {
+  background: var(--surface, #FFFFFF);
+  color: var(--primary, #0B7A75);
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.08));
+}
+.ipo-scrubber-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ipo-scrub-time {
+  font-family: var(--font-num, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted, #50605F);
+  flex-shrink: 0;
+}
+.ipo-scrubber {
+  flex: 1;
+  padding: 10px 0;
+  cursor: pointer;
+  touch-action: none;
+}
+.ipo-scrubber-track {
+  position: relative;
+  height: 6px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--surface-alt, #EFF2F0);
+  border: 1px solid var(--border, #E1E6E4);
+}
+.ipo-scrubber-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--primary, #0B7A75);
+  width: 0%;
+}
+.ipo-scrubber-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface, #FFFFFF);
+  border: 2.5px solid var(--primary, #0B7A75);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+/* OHLC Summary Fallback Grid */
+.ipo-ohlc-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ipo-ohlc-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: var(--bg, #F7F8F6);
+  border: 1px solid var(--border, #E1E6E4);
+  min-width: 0;
+}
+.ipo-ohlc-stat span {
+  font-size: 11px;
+  color: var(--muted, #50605F);
+  font-weight: 600;
+}
+.ipo-ohlc-stat strong {
+  font-size: 13px;
+  font-family: var(--font-num, monospace);
+  color: var(--ink, #062A2E);
+  font-weight: 800;
+}
+.ipo-ohlc-stat em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.88;
+}
+.ipo-replay-foot-note {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted, #50605F);
+  line-height: 1.5;
+}
+
+/* Skeleton & Empty */
+.ipo-replay-skeleton {
+  padding: 18px;
+  border-radius: var(--radius-lg, 14px);
+  border: 1px solid var(--border, #E1E6E4);
+  background: var(--surface, #FFFFFF);
+}
+.ipo-skel-bar {
+  height: 44px;
+  border-radius: 9px;
+  background: var(--surface-alt, #EFF2F0);
+  margin-bottom: 12px;
+}
+.ipo-skel-canvas {
+  height: 300px;
+  border-radius: 10px;
+  background: var(--bg, #F7F8F6);
+  border: 1px dashed var(--border-strong, #C5CFCC);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted, #50605F);
+}
+.ipo-replay-empty {
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--surface-alt, #EFF2F0);
+  border: 1px dashed var(--border-strong, #C5CFCC);
+  text-align: center;
+  color: var(--muted, #50605F);
+}
+.ipo-replay-empty strong {
+  display: block;
+  color: var(--ink, #062A2E);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.ipo-replay-empty p {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+/* Scorecard Trigger Button & Modal */
+.ipo-chart-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 5px;
+  padding: 4px 9px;
+  min-height: 28px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--primary, #0B7A75);
+  background: var(--primary-soft, #E6F4F2);
+  color: var(--primary, #0B7A75);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.ipo-chart-trigger-btn:hover {
+  background: var(--primary, #0B7A75);
+  color: var(--primary-ink, #FFFFFF);
+}
+body.ipo-replay-modal-open {
+  overflow: hidden;
+}
+.ipo-replay-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.ipo-replay-modal[hidden] {
+  display: none !important;
+}
+.ipo-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 20, 22, 0.62);
+  backdrop-filter: blur(2px);
+}
+.ipo-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 780px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: var(--radius-xl, 18px);
+  background: var(--bg, #F7F8F6);
+  border: 1px solid var(--border-strong, #C5CFCC);
+  box-shadow: var(--shadow-md, 0 20px 50px rgba(0, 0, 0, 0.35));
+  padding: 14px;
+  box-sizing: border-box;
+}
+.ipo-modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 4px 10px;
+}
+.ipo-modal-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink, #062A2E);
+}
+.ipo-modal-close {
+  border: 1px solid var(--border-strong, #C5CFCC);
+  background: var(--surface, #FFFFFF);
+  color: var(--ink, #062A2E);
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  table.qti-table.is-resp tr {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 6px 10px;
+  }
+  table.qti-table.is-resp td.r,
+  table.qti-table.is-resp td.nowrap {
+    white-space: normal;
+  }
+}
+@media (max-width: 640px) {
+  .ipo-replay-section {
+    min-height: 490px;
+  }
+  .ipo-replay-card {
+    padding: 13px 11px;
+  }
+  .ipo-replay-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 10px;
+    padding: 9px 10px;
+  }
+  .ipo-hud-cell.is-time {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--border, #E1E6E4);
+  }
+  .ipo-replay-offer {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ipo-seg-btn {
+    font-size: 11.5px;
+    padding: 6px 8px;
+  }
+  .ipo-ohlc-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ipo-replay-modal {
+    padding: 8px;
+    align-items: flex-end;
+  }
+  .ipo-modal-dialog {
+    max-height: 90vh;
+    padding: 10px;
+    border-radius: 14px;
+  }
+}
+</style>
+
+{{- if eq $mode "modal" -}}
+<div id="ipo-replay-modal" class="ipo-replay-modal" role="dialog" aria-modal="true" aria-labelledby="ipo-replay-modal-heading" data-index-url="{{ $indexUrl }}" hidden>
+  <div class="ipo-modal-backdrop" data-replay-modal-close></div>
+  <div class="ipo-modal-dialog">
+    <div class="ipo-modal-top">
+      <h3 id="ipo-replay-modal-heading" class="ipo-modal-title" data-replay-modal-title>상장당일 분봉 리플레이</h3>
+      <button type="button" class="ipo-modal-close" data-replay-modal-close aria-label="닫기">×</button>
+    </div>
+    <div data-replay-modal-body></div>
+  </div>
+</div>
+{{- else -}}
+  {{- $fb := .fb -}}
+  {{- $meta := .meta -}}
+  {{- $hasFeedback := .hasFeedback | default false -}}
+  {{- $stockCode := "" -}}
+  {{- $corpName := "" -}}
+  {{- $listingDate := "" -}}
+  {{- if $fb -}}
+    {{- $stockCode = $fb.stock_code | default "" -}}
+    {{- $listingDate = $fb.listing_date | default "" -}}
+  {{- end -}}
+  {{- if and (eq $stockCode "") $meta -}}
+    {{- $stockCode = $meta.code | default "" -}}
+  {{- end -}}
+  {{- if $meta -}}
+    {{- $corpName = $meta.corp | default "" -}}
+  {{- end -}}
+  {{- if ne $stockCode "" -}}
+    {{- $hideIfMissing := not (or $hasFeedback $fb) -}}
+<section class="ipo-replay-section" id="ipo-intraday-replay-widget"
+  aria-label="상장당일 분봉 고속 리플레이 및 거래량 추이"
+  data-ipo-replay-mount
+  data-stock-code="{{ $stockCode }}"
+  data-corp-name="{{ $corpName }}"
+  data-listing-date="{{ $listingDate }}"
+  data-index-url="{{ $indexUrl }}"
+  data-hide-if-missing="{{ if $hideIfMissing }}true{{ else }}false{{ end }}"
+  {{- if $hideIfMissing }} hidden{{- end }}>
+  <div class="ipo-replay-skeleton" aria-busy="true">
+    <div class="ipo-skel-bar"></div>
+    <div class="ipo-skel-canvas">⚡ 상장당일 분봉 고속 리플레이 불러오는 중...</div>
+  </div>
+</section>
+  {{- end -}}
+{{- end -}}
