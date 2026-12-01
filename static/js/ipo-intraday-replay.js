@@ -6,12 +6,64 @@
   "use strict";
 
   var DEFAULT_INDEX_URL = "/data/ipo_intraday_index.json";
+  var DEFAULT_POOL_URL = "/data/ipo_v4_pool.json";
+  var DEFAULT_SITE_ORIGIN = "https://ipo.qtilab.com";
+  var HOME_MAX_CHIPS = 8;
   var BASE_DURATION_MS = 8000; // ~8 seconds at 1x for full 5m (78 bars) or 1m open60
   var SPEEDS = [1, 2, 4];
 
   var indexCache = {}; // url -> Promise<object|null>
+  var poolCache = {}; // url -> Promise<object|null>
   var payloadCache = {}; // url -> Promise<object|null>
   var activeInstances = new Set();
+
+  /* ── GA4 Safe Custom Event Helper ── */
+  function trackGa4Event(eventName, params) {
+    if (typeof global.gtag !== "function") return;
+    try {
+      var evParams = {};
+      if (params && typeof params === "object") {
+        Object.keys(params).forEach(function (k) {
+          var v = params[k];
+          if (v !== undefined && v !== null && v !== "") {
+            evParams[k] = v;
+          }
+        });
+      }
+      evParams.transport_type = "beacon";
+      global.gtag("event", eventName, evParams);
+    } catch (_) {}
+  }
+
+  /* ── Clipboard Copy Helper (Async Clipboard API + Fallback) ── */
+  function copyTextToClipboard(text) {
+    if (global.navigator && global.navigator.clipboard && typeof global.navigator.clipboard.writeText === "function") {
+      return global.navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return fallbackCopyText(text); }
+      );
+    }
+    return Promise.resolve(fallbackCopyText(text));
+  }
+
+  function fallbackCopyText(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand && document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (_) {
+      return false;
+    }
+  }
 
   var SHAPE_LABELS = {
     BEAR_FADE: "시초 고점 후 음봉 밀림",
@@ -159,6 +211,21 @@
         });
     }
     return indexCache[url];
+  }
+
+  function fetchPool(poolUrl) {
+    var url = poolUrl || DEFAULT_POOL_URL;
+    if (!poolCache[url]) {
+      poolCache[url] = fetch(url, { credentials: "same-origin" })
+        .then(function (res) {
+          if (!res.ok) return null;
+          return res.json();
+        })
+        .catch(function () {
+          return null;
+        });
+    }
+    return poolCache[url];
   }
 
   function lookupIndexEntry(indexData, stockCode) {
@@ -329,6 +396,7 @@
   function ReplayWidget(container, rawPayload, options) {
     this.container = container;
     this.opts = options || {};
+    this.placement = this.opts.placement || "post";
     this.data = normalizePayload(rawPayload);
     this.resolution = "5m"; // "5m" | "1m"
     this.chartStyle = "candle"; // "candle" | "line"
@@ -637,6 +705,12 @@
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-selected", active ? "true" : "false");
         });
+        if (nextRes === "1m") {
+          trackGa4Event("qti_replay_toggle_1m", {
+            stock_code: self.data.stock_code,
+            placement: self.placement
+          });
+        }
         self.updateScrubLabels();
         self.updateTurnoverTicks();
         if (prefersReducedMotion()) {
@@ -645,7 +719,7 @@
           self.render();
         } else {
           self.progress = 0.01;
-          self.play();
+          self.play({ silent: nextRes === "1m" });
         }
       });
     });
@@ -776,12 +850,19 @@
     }
   };
 
-  ReplayWidget.prototype.play = function () {
+  ReplayWidget.prototype.play = function (playOpts) {
     if (this.data.mode !== "intraday_actual" || this.destroyed) return;
     if (this.playing) return;
     this.playing = true;
     this.lastTs = 0;
     this.updatePlayButton();
+    if (!(playOpts && playOpts.silent)) {
+      trackGa4Event("qti_replay_play", {
+        stock_code: this.data.stock_code,
+        mode: this.data.mode,
+        placement: this.placement
+      });
+    }
     var self = this;
     function tick(ts) {
       if (!self.playing || self.destroyed) return;
@@ -1492,7 +1573,7 @@
           return;
         }
         container.hidden = false;
-        container._replayWidget = new ReplayWidget(container, payload, { autoPlay: true });
+        container._replayWidget = new ReplayWidget(container, payload, { autoPlay: true, placement: "post" });
       });
   }
 
@@ -1631,7 +1712,7 @@
             "</div>";
           return;
         }
-        modalWidget = new ReplayWidget(els.body, payload, { autoPlay: true });
+        modalWidget = new ReplayWidget(els.body, payload, { autoPlay: true, placement: "scorecard" });
       });
   }
 
@@ -1690,9 +1771,410 @@
     }
   }
 
+  /* ── Homepage Showcase Controller (?replay= Deep Link, Switcher, Share Copy, GA4) ── */
+  var homeController = null;
+
+  function extractCodeFromFilePath(filePath) {
+    if (!filePath) return "";
+    var m = String(filePath).match(/_([A-Za-z0-9]+)\.json$/i);
+    return m ? m[1].toUpperCase() : "";
+  }
+
+  function parseEmbeddedMetaMap(rootEl) {
+    var map = {};
+    var scriptEl = rootEl ? rootEl.querySelector("[data-replay-meta-map]") : null;
+    if (!scriptEl) return map;
+    try {
+      var parsed = JSON.parse(scriptEl.textContent || "{}");
+      if (parsed && typeof parsed === "object") {
+        Object.keys(parsed).forEach(function (k) {
+          var key = String(k || "").trim().toUpperCase();
+          if (key) map[key] = parsed[k];
+        });
+      }
+    } catch (_) {}
+    return map;
+  }
+
+  function mergePoolMetadata(metaMap, poolData) {
+    if (!poolData || !Array.isArray(poolData.items)) return;
+    poolData.items.forEach(function (it) {
+      var key = String(it && it.code ? it.code : "").trim().toUpperCase();
+      if (!key) return;
+      var cur = metaMap[key] || {};
+      metaMap[key] = {
+        corp: cur.corp || String(it.name || ""),
+        rel: cur.rel || String(it.url || ""),
+        listing_date: cur.listing_date || String(it.listingDate || ""),
+        close_ret: isFinite(Number(it.closeRet)) ? Number(it.closeRet) : cur.close_ret
+      };
+    });
+  }
+
+  function buildHomeCatalog(indexData, metaMap) {
+    if (!indexData || typeof indexData !== "object") {
+      return { items: [], byAlias: {} };
+    }
+
+    var groupsByFile = {};
+    Object.keys(indexData).forEach(function (rawKey) {
+      var entry = indexData[rawKey];
+      if (!entry || typeof entry !== "object" || !entry.file) return;
+      var codeKey = String(rawKey).trim().toUpperCase();
+      if (!codeKey) return;
+      var fileKey = String(entry.file).trim();
+      if (!groupsByFile[fileKey]) {
+        groupsByFile[fileKey] = {
+          file: fileKey,
+          mode: entry.mode === "intraday_actual" ? "intraday_actual" : "ohlc_summary",
+          listing_date: String(entry.listing_date || ""),
+          keys: []
+        };
+      }
+      var grp = groupsByFile[fileKey];
+      if (entry.mode === "intraday_actual") grp.mode = "intraday_actual";
+      if (entry.listing_date && String(entry.listing_date) > grp.listing_date) {
+        grp.listing_date = String(entry.listing_date);
+      }
+      if (grp.keys.indexOf(codeKey) === -1) {
+        grp.keys.push(codeKey);
+      }
+    });
+
+    var catalog = [];
+    var byAlias = {};
+
+    Object.keys(groupsByFile).forEach(function (fileKey) {
+      var grp = groupsByFile[fileKey];
+      var fileCode = extractCodeFromFilePath(fileKey);
+      var canonical = "";
+      if (fileCode && grp.keys.indexOf(fileCode) !== -1) {
+        canonical = fileCode;
+      } else {
+        for (var i = 0; i < grp.keys.length; i++) {
+          if (metaMap[grp.keys[i]] && metaMap[grp.keys[i]].corp) {
+            canonical = grp.keys[i];
+            break;
+          }
+        }
+      }
+      if (!canonical) canonical = grp.keys[0];
+
+      var corp = "";
+      var rel = "";
+      var closeRet = null;
+      var checkOrder = [canonical].concat(grp.keys);
+      for (var j = 0; j < checkOrder.length; j++) {
+        var m = metaMap[checkOrder[j]];
+        if (!m) continue;
+        if (!corp && m.corp) corp = String(m.corp);
+        if (!rel && m.rel) rel = String(m.rel);
+        if (closeRet === null && m.close_ret !== undefined && m.close_ret !== null && isFinite(Number(m.close_ret))) {
+          closeRet = Number(m.close_ret);
+        }
+      }
+
+      var item = {
+        code: canonical,
+        aliases: grp.keys.slice(),
+        corp: corp,
+        rel: rel,
+        close_ret: closeRet,
+        listing_date: grp.listing_date,
+        mode: grp.mode,
+        file: grp.file
+      };
+      catalog.push(item);
+      grp.keys.forEach(function (ak) {
+        byAlias[ak] = item;
+      });
+    });
+
+    catalog.sort(function (a, b) {
+      var aActual = a.mode === "intraday_actual" ? 1 : 0;
+      var bActual = b.mode === "intraday_actual" ? 1 : 0;
+      if (aActual !== bActual) return bActual - aActual;
+      var dCmp = String(b.listing_date || "").localeCompare(String(a.listing_date || ""));
+      if (dCmp !== 0) return dCmp;
+      return String(a.code).localeCompare(String(b.code));
+    });
+
+    return { items: catalog, byAlias: byAlias };
+  }
+
+  function buildShareUrl(siteOrigin, stockCode) {
+    var origin = (siteOrigin || DEFAULT_SITE_ORIGIN).replace(/\/+$/, "");
+    return (
+      origin +
+      "/?replay=" +
+      encodeURIComponent(stockCode) +
+      "&utm_source=site_share&utm_medium=copy&utm_campaign=intraday_replay#home-ipo-intraday-replay"
+    );
+  }
+
+  function initHomeShowcase() {
+    var rootEl = document.querySelector("[data-ipo-replay-home]");
+    if (!rootEl) return;
+
+    var switcherEl = rootEl.querySelector("[data-home-replay-switcher]");
+    var stageEl = rootEl.querySelector("[data-home-replay-stage]");
+    var statusEl = rootEl.querySelector("[data-home-replay-status]");
+    var shareBtn = rootEl.querySelector("[data-replay-share-btn]");
+    var toastEl = rootEl.querySelector("[data-replay-share-toast]");
+    var reportLink = rootEl.querySelector("[data-replay-report-link]");
+
+    if (!switcherEl || !stageEl) return;
+
+    var indexUrl = (rootEl.dataset.indexUrl || DEFAULT_INDEX_URL).trim();
+    var poolUrl = (rootEl.dataset.poolUrl || DEFAULT_POOL_URL).trim();
+    var scorecardUrl = (rootEl.dataset.scorecardUrl || "/scorecard/").trim();
+    var siteOrigin = (rootEl.dataset.siteOrigin || DEFAULT_SITE_ORIGIN).trim();
+
+    var metaMap = parseEmbeddedMetaMap(rootEl);
+    var activeWidget = null;
+    var activeItem = null;
+    var catalog = [];
+    var byAlias = {};
+    var chipItems = [];
+    var loadSeq = 0;
+    var toastTimer = null;
+    var btnTimer = null;
+    var defaultShareLabel = "🔗 이 종목 8초 리플레이 링크 복사";
+
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.hidden = false;
+      toastEl.classList.add("is-visible");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastEl.classList.remove("is-visible");
+        toastEl.hidden = true;
+      }, 3200);
+    }
+
+    function resetShareButton() {
+      if (!shareBtn) return;
+      if (btnTimer) {
+        clearTimeout(btnTimer);
+        btnTimer = null;
+      }
+      shareBtn.classList.remove("is-copied");
+      shareBtn.textContent = defaultShareLabel;
+    }
+
+    function updateReportLink(item) {
+      if (!reportLink || !item) return;
+      var labelName = item.corp || item.code;
+      if (item.rel) {
+        reportLink.setAttribute("href", item.rel);
+        reportLink.textContent = "📊 " + labelName + " 상세 복기 리포트 보기 →";
+      } else {
+        reportLink.setAttribute("href", scorecardUrl);
+        reportLink.textContent = "📊 상세 복기 리포트 보기 →";
+      }
+    }
+
+    function renderChips() {
+      var html = "";
+      chipItems.forEach(function (it) {
+        var isActual = it.mode === "intraday_actual";
+        var isActive = activeItem && activeItem.code === it.code;
+        var label = it.corp || it.code;
+        var tag = isActual ? "5분봉" : (it.listing_date ? it.listing_date.slice(5) : "OHLC");
+        html +=
+          '<button type="button" class="ipo-replay-chip' +
+            (isActual ? " is-actual" : "") +
+            (isActive ? " is-active" : "") +
+          '" role="tab" aria-selected="' + (isActive ? "true" : "false") +
+          '" data-replay-chip="' + escapeAttr(it.code) + '"' +
+          ' title="' + escapeAttr(label + " (" + it.code + ") · " + (it.listing_date || "") + (isActual ? " 실측 분봉" : " 일봉 OHLC")) + '">' +
+            (isActual ? '<span class="ipo-replay-chip-dot" aria-hidden="true"></span>' : "") +
+            '<span class="ipo-replay-chip-name">' + escapeHtml(label) + "</span>" +
+            '<span class="ipo-replay-chip-tag">' + escapeHtml(tag) + "</span>" +
+          "</button>";
+      });
+      switcherEl.innerHTML = html;
+    }
+
+    function syncActiveChipUi(code) {
+      var chips = switcherEl.querySelectorAll("[data-replay-chip]");
+      var activeChipEl = null;
+      chips.forEach(function (btn) {
+        var matched = btn.getAttribute("data-replay-chip") === code;
+        btn.classList.toggle("is-active", matched);
+        btn.setAttribute("aria-selected", matched ? "true" : "false");
+        if (matched) activeChipEl = btn;
+      });
+      if (activeChipEl && switcherEl.scrollWidth > switcherEl.clientWidth + 4) {
+        var targetLeft = activeChipEl.offsetLeft - (switcherEl.clientWidth - activeChipEl.offsetWidth) / 2;
+        try {
+          switcherEl.scrollTo({ left: Math.max(0, targetLeft), behavior: prefersReducedMotion() ? "auto" : "smooth" });
+        } catch (_) {
+          switcherEl.scrollLeft = Math.max(0, targetLeft);
+        }
+      }
+    }
+
+    function selectStock(item, opts) {
+      if (!item || !item.file) return;
+      var options = opts || {};
+      var prevCode = activeItem ? activeItem.code : "";
+      if (options.isUserSwitch && prevCode && prevCode !== item.code) {
+        trackGa4Event("qti_replay_switch_stock", {
+          from_code: prevCode,
+          to_code: item.code,
+          placement: "home"
+        });
+      }
+
+      activeItem = item;
+      resetShareButton();
+      syncActiveChipUi(item.code);
+      updateReportLink(item);
+
+      var seq = ++loadSeq;
+      if (activeWidget) {
+        activeWidget.destroy();
+        activeWidget = null;
+      }
+
+      var fileUrl = resolveDataUrl(item.file, indexUrl);
+      if (!payloadCache[fileUrl]) {
+        stageEl.innerHTML =
+          '<div class="ipo-replay-skeleton" aria-busy="true">' +
+            '<div class="ipo-skel-bar"></div>' +
+            '<div class="ipo-skel-canvas">⚡ ' + escapeHtml(item.corp || item.code) + " 상장당일 분봉 데이터 불러오는 중...</div>" +
+          "</div>";
+      }
+
+      fetchStockPayload(fileUrl).then(function (payload) {
+        if (seq !== loadSeq) return;
+        if (!payload) {
+          stageEl.innerHTML =
+            '<div class="ipo-replay-empty">' +
+              "<strong>📉 " + escapeHtml(item.corp || item.code) + " 분봉 데이터 불러오기 실패</strong>" +
+              "<p>잠시 후 다시 시도하거나 다른 상장 종목 칩을 선택해 주세요.</p>" +
+            "</div>";
+          return;
+        }
+        if (payload.corp_name && !item.corp) {
+          item.corp = String(payload.corp_name);
+          var chipBtn = switcherEl.querySelector('[data-replay-chip="' + item.code + '"] .ipo-replay-chip-name');
+          if (chipBtn) chipBtn.textContent = item.corp;
+          updateReportLink(item);
+        }
+        activeWidget = new ReplayWidget(stageEl, payload, { autoPlay: true, placement: "home" });
+        if (options.scrollToSection) {
+          requestAnimationFrame(function () {
+            try {
+              rootEl.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+            } catch (_) {}
+          });
+        }
+      });
+    }
+
+    switcherEl.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest("[data-replay-chip]");
+      if (!btn) return;
+      var code = btn.getAttribute("data-replay-chip") || "";
+      var nextItem = byAlias[code.toUpperCase()];
+      if (!nextItem || (activeItem && activeItem.code === nextItem.code)) return;
+      selectStock(nextItem, { isUserSwitch: true });
+    });
+
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        if (!activeItem) return;
+        var url = buildShareUrl(siteOrigin, activeItem.code);
+        var corpLabel = activeItem.corp || activeItem.code;
+        trackGa4Event("qti_replay_share_copy", {
+          stock_code: activeItem.code,
+          placement: "home"
+        });
+        copyTextToClipboard(url).then(function (copied) {
+          if (copied) {
+            shareBtn.classList.add("is-copied");
+            shareBtn.textContent = "✅ 링크 복사 완료!";
+            showToast(corpLabel + "(" + activeItem.code + ") 8초 리플레이 링크가 복사되었습니다.");
+            if (btnTimer) clearTimeout(btnTimer);
+            btnTimer = setTimeout(resetShareButton, 2400);
+          } else {
+            showToast("복사 권한을 확인할 수 없습니다. 주소: " + url);
+          }
+        });
+      });
+    }
+
+    homeController = {
+      selectByCode: function (code, opts) {
+        var key = String(code || "").trim().toUpperCase();
+        var item = byAlias[key];
+        if (!item) return false;
+        var inChips = chipItems.some(function (c) { return c.code === item.code; });
+        if (!inChips) {
+          chipItems = [item].concat(chipItems.slice(0, HOME_MAX_CHIPS - 1));
+          renderChips();
+        }
+        selectStock(item, opts || {});
+        return true;
+      },
+      getActiveCode: function () {
+        return activeItem ? activeItem.code : "";
+      },
+      getShareUrl: function () {
+        return activeItem ? buildShareUrl(siteOrigin, activeItem.code) : "";
+      }
+    };
+
+    Promise.all([fetchIndex(indexUrl), fetchPool(poolUrl)]).then(function (results) {
+      var idxData = results[0];
+      var poolData = results[1];
+      mergePoolMetadata(metaMap, poolData);
+
+      var built = buildHomeCatalog(idxData, metaMap);
+      catalog = built.items;
+      byAlias = built.byAlias;
+
+      if (!catalog.length) {
+        switcherEl.innerHTML = "";
+        stageEl.innerHTML =
+          '<div class="ipo-replay-empty">' +
+            "<strong>📉 상장당일 분봉 아카이브 준비 중</strong>" +
+            "<p>KRX 정규장 분봉 집계 완료 후 자동으로 리플레이 차트가 표시됩니다.</p>" +
+          "</div>";
+        return;
+      }
+
+      var requestedRaw = "";
+      try {
+        var sp = new URLSearchParams(global.location.search || "");
+        requestedRaw = (sp.get("replay") || "").trim();
+      } catch (_) {}
+
+      var requestedItem = requestedRaw ? byAlias[requestedRaw.toUpperCase()] || null : null;
+      chipItems = catalog.slice(0, HOME_MAX_CHIPS);
+      if (requestedItem && !chipItems.some(function (c) { return c.code === requestedItem.code; })) {
+        chipItems = [requestedItem].concat(chipItems.slice(0, HOME_MAX_CHIPS - 1));
+      }
+
+      var actualCount = catalog.filter(function (c) { return c.mode === "intraday_actual"; }).length;
+      if (statusEl) {
+        statusEl.textContent = "실측 분봉 " + actualCount + "종목 · 최근 " + chipItems.length + "종목";
+      }
+
+      var initialItem = requestedItem || chipItems[0];
+      activeItem = initialItem;
+      renderChips();
+      selectStock(initialItem, { scrollToSection: !!requestedItem });
+    });
+  }
+
   /* ── Boot ── */
   function boot() {
     initThemeSync();
+    initHomeShowcase();
     initPostMounts();
     initScorecardTriggers();
   }
@@ -1708,6 +2190,14 @@
     mount: loadAndMountContainer,
     openModal: openModal,
     closeModal: closeModal,
+    selectHomeStock: function (code, opts) {
+      return homeController ? homeController.selectByCode(code, opts) : false;
+    },
+    getHomeState: function () {
+      return homeController
+        ? { activeCode: homeController.getActiveCode(), shareUrl: homeController.getShareUrl() }
+        : null;
+    },
     renderPayload: function (container, payload, opts) {
       if (container._replayWidget) container._replayWidget.destroy();
       container._replayWidget = new ReplayWidget(container, payload, opts || {});

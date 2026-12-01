@@ -1,0 +1,84 @@
+{{- /*
+  Homepage Main (/) 8-Second Intraday Replay Showcase Partial
+  - Auto-loads mode === "intraday_actual" stocks first (up to 8 recent listings)
+  - Supports ?replay=<stock_code>#home-ipo-intraday-replay deep link
+  - Share link copy (UTM attached) + Detail post CTA + GA4 funnel events
+*/ -}}
+{{- $indexUrl := "data/ipo_intraday_index.json" | relURL -}}
+{{- $poolUrl := "data/ipo_v4_pool.json" | relURL -}}
+{{- $scorecardUrl := "scorecard/" | relURL -}}
+{{- $metaMap := dict -}}
+{{- with .Site.Data.ipo_summary -}}
+  {{- range .items -}}
+    {{- if .code -}}
+      {{- $k := upper (strings.TrimSpace (printf "%v" .code)) -}}
+      {{- $metaMap = merge $metaMap (dict $k (dict "corp" (.corp | default "") "rel" (.rel | default "") "slug" (.slug | default ""))) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with .Site.Data.ipo_scorecard -}}
+  {{- range .tracked_items -}}
+    {{- if .stock_code -}}
+      {{- $k := upper (strings.TrimSpace (printf "%v" .stock_code)) -}}
+      {{- $metaMap = merge $metaMap (dict $k (dict "corp" (.corp_name | default "") "rel" (.rel | default "") "listing_date" (.listing_date | default "") "slug" (.slug | default ""))) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<section
+  class="ipo-home-replay-showcase"
+  id="home-ipo-intraday-replay"
+  aria-labelledby="home-replay-heading"
+  data-ipo-replay-home
+  data-index-url="{{ $indexUrl }}"
+  data-pool-url="{{ $poolUrl }}"
+  data-scorecard-url="{{ $scorecardUrl }}"
+  data-site-origin="https://ipo.qtilab.com"
+>
+  <div class="ipo-home-replay-head">
+    <div class="ipo-home-replay-head-main">
+      <div class="ipo-home-replay-badges">
+        <span class="ipo-replay-badge is-live">⚡ 8초 상장일 실황 리플레이</span>
+        <span class="ipo-replay-badge is-shape">5분봉 · 초반 1시간 1분봉 · 상대회전율</span>
+      </div>
+      <h2 id="home-replay-heading" class="ipo-home-replay-title">상장당일 8초 분봉 · 거래량 고속 리플레이</h2>
+      <p class="ipo-home-replay-sub">
+        실측 분봉 체결 데이터가 아카이빙된 최신 상장 공모주를 우선 노출합니다. 종목 칩을 눌러 개장 직후 수급 집중 구간과 실질유통 대비 상대회전율을 한눈에 비교해 보세요.
+      </p>
+    </div>
+    <div class="ipo-home-replay-head-meta">
+      <span class="ipo-home-replay-pill num" data-home-replay-status>실측 분봉 우선 · 최대 8종목</span>
+    </div>
+  </div>
+
+  <div class="ipo-replay-switcher-wrap">
+    <div class="ipo-replay-switcher" role="tablist" aria-label="최근 상장 종목 분봉 리플레이 선택" data-home-replay-switcher>
+      <span class="ipo-replay-chip is-loading" aria-hidden="true">종목 목록 불러오는 중...</span>
+    </div>
+  </div>
+
+  <div class="ipo-home-replay-stage" data-home-replay-stage>
+    <div class="ipo-replay-skeleton" aria-busy="true">
+      <div class="ipo-skel-bar"></div>
+      <div class="ipo-skel-canvas">⚡ 최신 상장 공모주 8초 분봉 리플레이 불러오는 중...</div>
+    </div>
+  </div>
+
+  <div class="ipo-home-replay-actions">
+    <div class="ipo-home-replay-share-group">
+      <button type="button" class="ipo-replay-share-btn" data-replay-share-btn aria-label="현재 종목 8초 리플레이 링크 복사">
+        🔗 이 종목 8초 리플레이 링크 복사
+      </button>
+      <span class="ipo-replay-share-toast" data-replay-share-toast role="status" aria-live="polite" hidden></span>
+    </div>
+    <div class="ipo-home-replay-cta-group">
+      <a class="ipo-replay-report-link" data-replay-report-link href="{{ $scorecardUrl }}">
+        📊 상세 복기 리포트 보기 →
+      </a>
+      <a class="ipo-replay-sim-link" href="#home-ipo-quant-simulator">
+        🧮 7변수 시뮬레이터 비교
+      </a>
+    </div>
+  </div>
+
+  {{ printf "<script type=\"application/json\" data-replay-meta-map>%s</script>" ($metaMap | jsonify) | safeHTML }}
+</section>

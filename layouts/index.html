@@ -169,6 +169,7 @@
             <a class="qti-btn qti-btn-primary" href="{{ "daily/" | relURL }}" style="padding:6px 11px;font-size:12.5px;">🌐 데일리 거시·V7 →</a>
             <a class="qti-btn qti-btn-ghost" href="{{ "scorecard/" | relURL }}" style="padding:6px 11px;font-size:12.5px;">📊 사후 복기 성적표</a>
             <a class="qti-btn qti-btn-ghost" href="{{ "calendar/" | relURL }}" style="padding:6px 11px;font-size:12.5px;">📅 11·12월 캘린더</a>
+            <a class="qti-btn qti-btn-ghost" href="#home-ipo-intraday-replay" style="padding:6px 11px;font-size:12.5px;">⚡ 8초 분봉 리플레이</a>
             <a class="qti-btn qti-btn-ghost" href="#home-ipo-quant-simulator" style="padding:6px 11px;font-size:12.5px;">🧮 7변수 시뮬레이터</a>
           </div>
         </div>
@@ -189,6 +190,9 @@
           {{- end -}}
         </div>
       </section>
+
+      {{- /* Homepage Main 8-Second Intraday Replay Showcase (?replay= Deep Link + Share Copy + GA4) */ -}}
+      {{ partial "ipo-intraday-replay-home.html" . }}
 
       {{- $sc := .Site.Data.ipo_scorecard -}}
       {{- $listedCodes := cond (and $sc $sc.listed_codes) $sc.listed_codes (slice) -}}
