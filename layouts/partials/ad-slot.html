@@ -1,7 +1,8 @@
 {{- $page := .page -}}
 {{- $slot := .slot | default "in-article" -}}
 {{- $adsense := strings.TrimSpace ($page.Site.Params.adsenseClient | default "") -}}
-{{- if $adsense -}}
+{{- $manualAds := $page.Site.Params.manualAdSlots | default false -}}
+{{- if and $adsense $manualAds -}}
 <aside class="qti-ad qti-ad-{{ $slot }}" aria-label="광고 영역">
   <span class="qti-ad-label">광고</span>
   {{- if eq $slot "in-article" -}}

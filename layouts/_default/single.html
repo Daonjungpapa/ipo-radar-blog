@@ -132,7 +132,7 @@
             {{- if ge (len $h2Parts) 3 -}}
               {{- $ad1 := "" -}}
               {{- $ad2 := "" -}}
-              {{- if $adsense -}}
+              {{- if and $adsense (.Site.Params.manualAdSlots | default false) -}}
                 {{- $ad1 = printf `<aside class="qti-ad qti-ad-in-article" aria-label="본문 광고 1"><span class="qti-ad-label">광고</span><ins class="adsbygoogle" style="display:block;text-align:center;width:100%%;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="%s"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></aside>` $adsense -}}
                 {{- $ad2 = printf `<aside class="qti-ad qti-ad-in-article" aria-label="본문 광고 2"><span class="qti-ad-label">광고</span><ins class="adsbygoogle" style="display:block;text-align:center;width:100%%;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="%s"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></aside>` $adsense -}}
               {{- end -}}

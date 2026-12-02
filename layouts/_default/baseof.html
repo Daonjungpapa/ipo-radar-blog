@@ -268,6 +268,8 @@
       <a href="{{ "calendar/" | relURL }}"{{ if eq .RelPermalink "/calendar/" }} class="is-active" aria-current="page"{{ end }}>📅 11·12월 청약 캘린더</a>
       <a href="{{ "posts/" | relURL }}"{{ if eq .Section "posts" }} class="is-active"{{ end }}>전체 리포트</a>
       <a href="{{ .Site.Home.RelPermalink }}#home-ipo-quant-simulator">🧮 7변수 시뮬레이터</a>
+      <a href="{{ $hubUrl }}tools/ipo-deposit-margin.html">증거금·마통이자 계산기</a>
+      <a href="{{ $hubUrl }}">금융 계산기 &amp; 본진</a>
       <a href="{{ "about/" | relURL }}"{{ if eq .RelPermalink "/about/" }} class="is-active"{{ end }}>방법론 v3.0</a>
       <a href="{{ "contact/" | relURL }}"{{ if eq .RelPermalink "/contact/" }} class="is-active"{{ end }}>문의·제보</a>
     </div>
