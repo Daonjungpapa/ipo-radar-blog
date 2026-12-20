@@ -1,19 +1,19 @@
 {
   "schema_version": "1.0",
-  "date": "2026-12-18",
-  "generated_at_kst": "2026-12-18 07:50 KST",
-  "generated_iso_kst": "2026-12-18T07:50:04+09:00",
+  "date": "2026-12-21",
+  "generated_at_kst": "2026-12-21 07:50 KST",
+  "generated_iso_kst": "2026-12-21T07:50:03+09:00",
   "disclaimer": "본 페이지는 미 연준(FRED)·글로벌 시장 확정 수치·기획재정부/금융감독원 공식 발표·OpenDART·KRX 공개 데이터를 매일 평일 07:50 KST 자동 집계하는 단일 상시 갱신 브리핑입니다. 특정 종목·시장에 대한 투자 권유가 아니며 과거 통계 분포는 미래 수익을 보장하지 않습니다.",
   "global_markets": [
     {
       "key": "sp500",
       "label": "미국 S&P 500",
       "symbol": ".INX",
-      "value": 7196.6,
+      "value": 7301.33,
       "unit": "pt",
-      "chg_1d_pct": 3.19,
-      "chg_5d_pct": 2.13,
-      "as_of": "2026-12-17",
+      "chg_1d_pct": 1.46,
+      "chg_5d_pct": 3.33,
+      "as_of": "2026-12-18",
       "source": "NYSE 정규장 마감",
       "ipo_checkpoint": "대형 성장주 위험선호 점검",
       "stale": false
@@ -22,11 +22,11 @@
       "key": "nasdaq",
       "label": "미국 NASDAQ 종합",
       "symbol": ".IXIC",
-      "value": 24420.18,
+      "value": 24888.18,
       "unit": "pt",
-      "chg_1d_pct": 4.14,
-      "chg_5d_pct": 4.65,
-      "as_of": "2026-12-17",
+      "chg_1d_pct": 1.92,
+      "chg_5d_pct": 5.51,
+      "as_of": "2026-12-18",
       "source": "NASDAQ 정규장 마감",
       "ipo_checkpoint": "국내 코스닥 기술·성장 IPO 동조 변수",
       "stale": false
@@ -35,11 +35,11 @@
       "key": "sox",
       "label": "필라델피아 반도체 (SOX)",
       "symbol": ".SOX",
-      "value": 10180.03,
+      "value": 10194.41,
       "unit": "pt",
-      "chg_1d_pct": 8.65,
-      "chg_5d_pct": 15.75,
-      "as_of": "2026-12-17",
+      "chg_1d_pct": 0.14,
+      "chg_5d_pct": 11.2,
+      "as_of": "2026-12-18",
       "source": "NASDAQ 정규장 마감",
       "ipo_checkpoint": "AI·반도체·소부장 공모주 섹터 온도",
       "stale": false
@@ -48,11 +48,11 @@
       "key": "us10y",
       "label": "미국 국채 10년물",
       "symbol": "US10YT=RR",
-      "value": 4.89,
+      "value": 4.98,
       "unit": "%",
-      "chg_1d_pct": 1.16,
-      "chg_5d_pct": -0.85,
-      "as_of": "2026-12-16",
+      "chg_1d_pct": 0.16,
+      "chg_5d_pct": 1.72,
+      "as_of": "2026-12-18",
       "source": "미 국채 시장 · FRED",
       "ipo_checkpoint": "고금리 지속 시 성장주 밸류에이션 부담",
       "stale": false
@@ -61,11 +61,11 @@
       "key": "vix",
       "label": "변동성 지수 (VIX)",
       "symbol": ".VIX",
-      "value": 23.77,
+      "value": 17.39,
       "unit": "pt",
-      "chg_1d_pct": -6.42,
-      "chg_5d_pct": 14.66,
-      "as_of": "2026-12-16",
+      "chg_1d_pct": -14.67,
+      "chg_5d_pct": -25.2,
+      "as_of": "2026-12-18",
       "source": "CBOE 마감 · FRED",
       "ipo_checkpoint": "25 상회 시 단기 위험회피 심화 구간",
       "stale": false
@@ -74,11 +74,11 @@
       "key": "usdkrw",
       "label": "원/달러 환율 (USD/KRW)",
       "symbol": "FX_USDKRW",
-      "value": 1341.8,
+      "value": 1345.0,
       "unit": "원",
-      "chg_1d_pct": -1.08,
-      "chg_5d_pct": 0.7,
-      "as_of": "2026-12-17",
+      "chg_1d_pct": 0.24,
+      "chg_5d_pct": 1.32,
+      "as_of": "2026-12-18",
       "source": "서울외환시장 · FRED",
       "ipo_checkpoint": "외국인 코스닥 수급 연동 핵심 변수",
       "stale": false
@@ -120,18 +120,18 @@
     }
   },
   "korea_v7": {
-    "as_of": "2026-12-17",
-    "kospi_close": 5153.66,
-    "kospi_1d_pct": 2.26,
-    "kospi_5d_pct": -3.69,
-    "kosdaq_close": 743.46,
-    "kosdaq_1d_pct": 1.49,
-    "kosdaq_5d_pct": 1.32,
-    "v7_pct": -0.18,
-    "regime_key": "CAUTIOUS_PULLBACK",
-    "regime_label": "-3.0% < V7 < 0.0% (약세 · 조정)",
-    "regime_short": "약세 · 조정",
-    "regime_badge_class": "qti-b-done",
+    "as_of": "2026-12-18",
+    "kospi_close": 5150.48,
+    "kospi_1d_pct": -0.06,
+    "kospi_5d_pct": 1.7,
+    "kosdaq_close": 746.92,
+    "kosdaq_1d_pct": 0.47,
+    "kosdaq_5d_pct": 5.52,
+    "v7_pct": 4.37,
+    "regime_key": "SHORT_TERM_SURGE",
+    "regime_label": "V7 ≥ +3.0% (단기 급등 랠리)",
+    "regime_short": "단기 급등 랠리",
+    "regime_badge_class": "qti-b-ipo",
     "stale": false
   },
   "v7_regime_benchmarks": [
@@ -150,14 +150,14 @@
     {
       "key": "CAUTIOUS_PULLBACK",
       "label": "-3.0% < V7 < 0.0% (약세 · 조정)",
-      "is_current": true,
-      "n": 76,
-      "close_p50_pct": 39.6,
-      "close_mean_pct": 65.3,
-      "pos_rate_pct": 76.3,
-      "y1_p50_eok": 171.1,
-      "bear_fade_pct": 72.4,
-      "upper_wick_p50_pct": 28.5
+      "is_current": false,
+      "n": 77,
+      "close_p50_pct": 40.5,
+      "close_mean_pct": 66.8,
+      "pos_rate_pct": 76.6,
+      "y1_p50_eok": 182.2,
+      "bear_fade_pct": 71.4,
+      "upper_wick_p50_pct": 28.2
     },
     {
       "key": "NORMAL_CONSTRUCTIVE",
@@ -174,7 +174,7 @@
     {
       "key": "SHORT_TERM_SURGE",
       "label": "V7 ≥ +3.0% (단기 급등 랠리)",
-      "is_current": false,
+      "is_current": true,
       "n": 28,
       "close_p50_pct": 24.2,
       "close_mean_pct": 61.7,
@@ -186,13 +186,20 @@
   ],
   "trailing_30d_ipo": {
     "window_days": 30,
-    "pool_total_n": 227,
+    "pool_total_n": 228,
     "count": 4,
-    "close_p50_pct": -26.13,
-    "pos_count": 1,
-    "pos_rate_pct": 25.0,
-    "regime_label": "공모주 시장 냉각기",
+    "close_p50_pct": 76.03,
+    "pos_count": 2,
+    "pos_rate_pct": 50.0,
+    "regime_label": "공모주 선별 혼조 국면",
     "recent_items": [
+      {
+        "corp_name": "다비오",
+        "stock_code": "0012G0",
+        "listing_date": "2026-12-18",
+        "close_return_pct": 180.0,
+        "post_rel": "/posts/20261204-000007-다비오/#post-listing-feedback"
+      },
       {
         "corp_name": "엔키화이트햇",
         "stock_code": "0091L0",
@@ -213,41 +220,19 @@
         "listing_date": "2026-11-24",
         "close_return_pct": -39.57,
         "post_rel": "/posts/20261118-000038-엠비디/#post-listing-feedback"
-      },
-      {
-        "corp_name": "에이엘로봇",
-        "stock_code": "471800",
-        "listing_date": "2026-11-18",
-        "close_return_pct": -24.32,
-        "post_rel": "/posts/20261111-471800-에이엘로봇/#post-listing-feedback"
       }
     ]
   },
   "lockup_radar": {
-    "window_7d_count": 2,
-    "window_7d_total_eok": 2.0,
-    "window_30d_count": 13,
-    "window_30d_total_eok": 417.4,
+    "window_7d_count": 6,
+    "window_7d_total_eok": 290.9,
+    "window_30d_count": 16,
+    "window_30d_total_eok": 526.6,
     "items": [
       {
-        "release_date": "2026-12-18",
-        "d_day": 0,
-        "d_day_label": "D-0",
-        "corp_name": "에이엘로봇",
-        "stock_code": "471800",
-        "listing_date": "2026-11-18",
-        "bucket_key": "1m",
-        "bucket_label": "1개월 확약",
-        "shares": 3008,
-        "pct_of_listed": 0.02,
-        "offer_value_eok": 0.5,
-        "day1_close_return_pct": -24.32,
-        "post_rel": "/posts/20261111-471800-에이엘로봇/#post-listing-feedback"
-      },
-      {
         "release_date": "2026-12-22",
-        "d_day": 4,
-        "d_day_label": "D-4",
+        "d_day": 1,
+        "d_day_label": "D-1",
         "corp_name": "와이즈플래닛컴퍼니",
         "stock_code": "0010S0",
         "listing_date": "2026-09-23",
@@ -261,8 +246,8 @@
       },
       {
         "release_date": "2026-12-26",
-        "d_day": 8,
-        "d_day_label": "D-8",
+        "d_day": 5,
+        "d_day_label": "D-5",
         "corp_name": "엔키화이트햇",
         "stock_code": "0091L0",
         "listing_date": "2026-12-11",
@@ -276,8 +261,8 @@
       },
       {
         "release_date": "2026-12-26",
-        "d_day": 8,
-        "d_day_label": "D-8",
+        "d_day": 5,
+        "d_day_label": "D-5",
         "corp_name": "져스텍",
         "stock_code": "153890",
         "listing_date": "2026-06-29",
@@ -291,8 +276,8 @@
       },
       {
         "release_date": "2026-12-27",
-        "d_day": 9,
-        "d_day_label": "D-9",
+        "d_day": 6,
+        "d_day_label": "D-6",
         "corp_name": "스트라드비젼",
         "stock_code": "475040",
         "listing_date": "2026-06-30",
@@ -306,8 +291,8 @@
       },
       {
         "release_date": "2026-12-28",
-        "d_day": 10,
-        "d_day_label": "D-10",
+        "d_day": 7,
+        "d_day_label": "D-7",
         "corp_name": "빅웨이브로보틱스",
         "stock_code": "0035S0",
         "listing_date": "2026-09-29",
@@ -321,8 +306,8 @@
       },
       {
         "release_date": "2026-12-28",
-        "d_day": 10,
-        "d_day_label": "D-10",
+        "d_day": 7,
+        "d_day_label": "D-7",
         "corp_name": "매드업",
         "stock_code": "0039P0",
         "listing_date": "2026-07-01",
@@ -336,8 +321,8 @@
       },
       {
         "release_date": "2026-12-29",
-        "d_day": 11,
-        "d_day_label": "D-11",
+        "d_day": 8,
+        "d_day_label": "D-8",
         "corp_name": "덕산넵코어스",
         "stock_code": "266690",
         "listing_date": "2026-09-30",
@@ -351,8 +336,8 @@
       },
       {
         "release_date": "2026-12-30",
-        "d_day": 12,
-        "d_day_label": "D-12",
+        "d_day": 9,
+        "d_day_label": "D-9",
         "corp_name": "브릴스",
         "stock_code": "468670",
         "listing_date": "2026-10-01",
@@ -366,8 +351,8 @@
       },
       {
         "release_date": "2027-01-02",
-        "d_day": 15,
-        "d_day_label": "D-15",
+        "d_day": 12,
+        "d_day_label": "D-12",
         "corp_name": "레몬헬스케어",
         "stock_code": "365660",
         "listing_date": "2026-07-06",
@@ -380,9 +365,24 @@
         "post_rel": ""
       },
       {
+        "release_date": "2027-01-02",
+        "d_day": 12,
+        "d_day_label": "D-12",
+        "corp_name": "다비오",
+        "stock_code": "0012G0",
+        "listing_date": "2026-12-18",
+        "bucket_key": "15d",
+        "bucket_label": "15일 확약",
+        "shares": 3000,
+        "pct_of_listed": 0.04,
+        "offer_value_eok": 0.3,
+        "day1_close_return_pct": 180.0,
+        "post_rel": "/posts/20261204-000007-다비오/#post-listing-feedback"
+      },
+      {
         "release_date": "2027-01-09",
-        "d_day": 22,
-        "d_day_label": "D-22",
+        "d_day": 19,
+        "d_day_label": "D-19",
         "corp_name": "레메디",
         "stock_code": "387690",
         "listing_date": "2026-07-13",
@@ -396,8 +396,8 @@
       },
       {
         "release_date": "2027-01-10",
-        "d_day": 23,
-        "d_day_label": "D-23",
+        "d_day": 20,
+        "d_day_label": "D-20",
         "corp_name": "엔키화이트햇",
         "stock_code": "0091L0",
         "listing_date": "2026-12-11",
@@ -411,8 +411,8 @@
       },
       {
         "release_date": "2027-01-13",
-        "d_day": 26,
-        "d_day_label": "D-26",
+        "d_day": 23,
+        "d_day_label": "D-23",
         "corp_name": "멜콘",
         "stock_code": "179880",
         "listing_date": "2026-10-15",
@@ -423,11 +423,74 @@
         "offer_value_eok": 27.3,
         "day1_close_return_pct": 42.03,
         "post_rel": "/posts/20261007-179880-멜콘/#post-listing-feedback"
+      },
+      {
+        "release_date": "2027-01-18",
+        "d_day": 28,
+        "d_day_label": "D-28",
+        "corp_name": "엘리스",
+        "stock_code": "0158S0",
+        "listing_date": "2026-10-20",
+        "bucket_key": "3m",
+        "bucket_label": "3개월 확약",
+        "shares": 53771,
+        "pct_of_listed": 0.48,
+        "offer_value_eok": 48.7,
+        "day1_close_return_pct": -32.04,
+        "post_rel": ""
+      },
+      {
+        "release_date": "2027-01-20",
+        "d_day": 30,
+        "d_day_label": "D-30",
+        "corp_name": "에이치엘지노믹스",
+        "stock_code": "0156T0",
+        "listing_date": "2026-07-24",
+        "bucket_key": "6m",
+        "bucket_label": "6개월 확약",
+        "shares": 226269,
+        "pct_of_listed": 2.91,
+        "offer_value_eok": 48.6,
+        "day1_close_return_pct": -31.21,
+        "post_rel": ""
+      },
+      {
+        "release_date": "2027-01-20",
+        "d_day": 30,
+        "d_day_label": "D-30",
+        "corp_name": "엠에스바이오",
+        "stock_code": "0013Y0",
+        "listing_date": "2026-10-22",
+        "bucket_key": "3m",
+        "bucket_label": "3개월 확약",
+        "shares": 154660,
+        "pct_of_listed": 0.57,
+        "offer_value_eok": 12.1,
+        "day1_close_return_pct": 70.77,
+        "post_rel": ""
       }
     ]
   },
   "official_bulletins": {
     "global": [
+      {
+        "source": "BLS",
+        "date": "2026-12-18",
+        "title": "Major Economic Indicators Latest Numbers",
+        "url": "https://www.bls.gov/bls/"
+      },
+      {
+        "source": "ECB",
+        "date": "2026-12-18",
+        "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+        "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html"
+      },
+      {
+        "source": "ECB",
+        "date": "2026-12-18",
+        "title": "ECB wage tracker at 2.7% in 2027",
+        "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html"
+      },
       {
         "source": "Fed",
         "date": "2026-12-17",
@@ -439,32 +502,26 @@
         "date": "2026-12-17",
         "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
         "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm"
-      },
-      {
-        "source": "BLS",
-        "date": "2026-12-17",
-        "title": "Major Economic Indicators Latest Numbers",
-        "url": "https://www.bls.gov/bls/"
-      },
-      {
-        "source": "ECB",
-        "date": "2026-12-17",
-        "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
-        "url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html"
-      },
-      {
-        "source": "ECB",
-        "date": "2026-12-17",
-        "title": "Monetary policy decisions",
-        "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
       }
     ],
     "korea": [
       {
         "source": "금융감독원",
+        "date": "2026-12-20",
+        "title": "투자자 편익 증진 및 투자자 피해 예방을 위해, 증권사 디지털 플랫폼 가이드라인을 마련하였습니다.",
+        "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250562&menuNo=200218&pageIndex=1"
+      },
+      {
+        "source": "금융감독원",
+        "date": "2026-12-20",
+        "title": "’26년 4분기 혁신금융서비스 지정 정기신청 개시",
+        "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250563&menuNo=200218&pageIndex=1"
+      },
+      {
+        "source": "기획재정부",
         "date": "2026-12-18",
-        "title": "2026년 11월 외국인 증권투자 동향",
-        "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250548&menuNo=200218&pageIndex=1"
+        "title": "[보도참고] 「제9차 한미전략투자 운영위원회」 개최, 텍사스 가스복합화력발전 프로젝트 2차 투자금 76억불 집행 의결",
+        "url": "https://www.moef.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080273&menuNo=4010100"
       },
       {
         "source": "기획재정부",
@@ -477,33 +534,21 @@
         "date": "2026-12-16",
         "title": "거시경제·정책 전문가 간담회 개최",
         "url": "https://www.moef.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080247&menuNo=4010100"
-      },
-      {
-        "source": "금융감독원",
-        "date": "2026-12-16",
-        "title": "제4차 외환건전성협의회 겸 MSCI 선진국 지수 편입추진 TF 개최",
-        "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250532&menuNo=200218&pageIndex=1"
-      },
-      {
-        "source": "기획재정부",
-        "date": "2026-12-15",
-        "title": "수출 1조불 달성 성과 확산을 위한 수출 플러스 간담회 개최",
-        "url": "https://www.moef.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080238&menuNo=4010100"
       }
     ]
   },
   "hub_ticker_summary": {
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "updated_kst": "07:50 KST",
-    "v7_pct": -0.18,
-    "regime_label": "약세 · 조정",
-    "regime_badge_class": "qti-b-done",
-    "us10y_pct": 4.89,
-    "usdkrw": 1341.8,
-    "vix": 23.77,
-    "nasdaq_1d_pct": 4.14,
-    "lockup_7d_count": 2,
-    "lockup_7d_eok": 2.0,
+    "v7_pct": 4.37,
+    "regime_label": "단기 급등 랠리",
+    "regime_badge_class": "qti-b-ipo",
+    "us10y_pct": 4.98,
+    "usdkrw": 1345.0,
+    "vix": 17.39,
+    "nasdaq_1d_pct": 1.92,
+    "lockup_7d_count": 6,
+    "lockup_7d_eok": 290.9,
     "daily_url": "https://ipo.qtilab.com/daily/"
   }
 }
