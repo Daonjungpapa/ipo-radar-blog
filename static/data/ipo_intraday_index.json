@@ -1,4 +1,14 @@
 {
+  "480200": {
+    "listing_date": "2026-12-21",
+    "mode": "intraday_actual",
+    "file": "/data/ipo_intraday/2026-12-21_480200.json"
+  },
+  "000015": {
+    "listing_date": "2026-12-21",
+    "mode": "intraday_actual",
+    "file": "/data/ipo_intraday/2026-12-21_480200.json"
+  },
   "0012G0": {
     "listing_date": "2026-12-18",
     "mode": "intraday_actual",
