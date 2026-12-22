@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-21 16:35",
-  "updated_iso": "2026-12-21T16:35:06+09:00",
+  "updated": "2026-12-22 16:35",
+  "updated_iso": "2026-12-22T16:35:07+09:00",
   "model_version": "v4.0-blend",
   "weights": {
     "v1_net_float_ratio": 17.04,
@@ -11,38 +11,38 @@
     "v6_inst_comp_rate": 6.7,
     "v7_pre5d_market_temp": 4.0
   },
-  "pool_size": 229,
-  "pool_period": "2023-06-30 ~ 2026-12-21",
+  "pool_size": 230,
+  "pool_period": "2023-06-30 ~ 2026-12-22",
   "causal_1y": {
-    "n": 57,
-    "period": "2025-12-20 ~ 2026-12-21",
-    "direction_hits": 45,
-    "direction_rate_pct": 78.9,
-    "p10_p90_hits": 33,
-    "p10_p90_rate_pct": 57.9,
-    "shape_hits": 44,
-    "shape_rate_pct": 77.2,
-    "rel_turnover_rank_ic": 0.5504,
-    "close_p50_rank_ic": 0.5492,
-    "y1_rank_ic": 0.46,
+    "n": 58,
+    "period": "2025-12-21 ~ 2026-12-22",
+    "direction_hits": 46,
+    "direction_rate_pct": 79.3,
+    "p10_p90_hits": 34,
+    "p10_p90_rate_pct": 58.6,
+    "shape_hits": 45,
+    "shape_rate_pct": 77.6,
+    "rel_turnover_rank_ic": 0.5342,
+    "close_p50_rank_ic": 0.5394,
+    "y1_rank_ic": 0.459,
     "high_freq_n": 38,
     "high_freq_pos_rate_pct": 78.9,
-    "low_freq_n": 16,
-    "low_freq_pos_rate_pct": 31.2
+    "low_freq_n": 17,
+    "low_freq_pos_rate_pct": 35.3
   },
   "tracked_summary": {
-    "count": 20,
+    "count": 21,
     "transfer_count": 1,
     "live_frozen_count": 0,
-    "retro_backtest_count": 20,
-    "direction_hits": 15,
-    "direction_rate_pct": 75.0,
-    "p10_p90_hits": 11,
-    "p10_p90_rate_pct": 55.0,
+    "retro_backtest_count": 21,
+    "direction_hits": 16,
+    "direction_rate_pct": 76.2,
+    "p10_p90_hits": 12,
+    "p10_p90_rate_pct": 57.1,
     "iqr_hits": 7,
-    "iqr_rate_pct": 35.0,
-    "shape_hits": 14,
-    "shape_rate_pct": 70.0,
+    "iqr_rate_pct": 33.3,
+    "shape_hits": 15,
+    "shape_rate_pct": 71.4,
     "deviation_tag_summary": [
       {
         "key": "high_lockup_defense",
@@ -60,14 +60,14 @@
         "count": 8
       },
       {
-        "key": "deposit_surge",
-        "label": "증거금 초과수요 (I3 ≥ 90배)",
+        "key": "turnover_surge",
+        "label": "장중 수급집중 (+30%↑ 초과회전)",
         "count": 8
       },
       {
-        "key": "turnover_surge",
-        "label": "장중 수급집중 (+30%↑ 초과회전)",
-        "count": 7
+        "key": "deposit_surge",
+        "label": "증거금 초과수요 (I3 ≥ 90배)",
+        "count": 8
       },
       {
         "key": "macro_shock",
@@ -75,14 +75,14 @@
         "count": 6
       },
       {
-        "key": "iqr_close_fit",
-        "label": "종가 핵심 기준선(IQR) 안착",
+        "key": "weak_deposit",
+        "label": "청약수요 부진 (I3 < 10배)",
         "count": 5
       },
       {
-        "key": "weak_deposit",
-        "label": "청약수요 부진 (I3 < 10배)",
-        "count": 4
+        "key": "macro_tailwind",
+        "label": "거시지수 강세 동조 (V7 ≥ +3%)",
+        "count": 5
       }
     ]
   },
@@ -92,6 +92,7 @@
     "000015",
     "000038",
     "000116",
+    "000190",
     "0010S0",
     "0012G0",
     "0015M0",
@@ -104,6 +105,7 @@
     "179880",
     "250030",
     "266690",
+    "273940",
     "345290",
     "359410",
     "386380",
@@ -115,6 +117,15 @@
     "498150"
   ],
   "by_slug": {
+    "20261209-000190-데스틴파워": {
+      "stock_code": "273940",
+      "listing_date": "2026-12-22",
+      "close_return_pct": 44.5,
+      "rel_turnover_pct": 2548.0,
+      "y1_eok": 80.0,
+      "feedback_mode": "RETRO_BACKTEST",
+      "direction_match": true
+    },
     "20261204-000015-인터엑스": {
       "stock_code": "480200",
       "listing_date": "2026-12-21",
@@ -307,6 +318,140 @@
   },
   "tracked_items": [
     {
+      "stock_code": "273940",
+      "post_code": "000190",
+      "corp_name": "데스틴파워",
+      "slug": "20261209-000190-데스틴파워",
+      "rel": "/posts/20261209-000190-데스틴파워/",
+      "feedback_anchor": "/posts/20261209-000190-데스틴파워/#post-listing-feedback",
+      "listing_date": "2026-12-22",
+      "market_type": "KOSDAQ",
+      "feedback_mode": "RETRO_BACKTEST",
+      "pre": {
+        "model_version": "v4.0-blend",
+        "captured_at": "2026-12-22T16:35:07+09:00",
+        "pool_size": 229,
+        "peer_count": 15,
+        "weights": {
+          "v1_net_float_ratio": 17.04,
+          "v2_lockup_ratio": 8.98,
+          "v3_long_term_lockup": 15.4,
+          "v4_vc_overhang": 13.01,
+          "v5_retail_momentum": 34.87,
+          "v6_inst_comp_rate": 6.7,
+          "v7_pre5d_market_temp": 4.0
+        },
+        "inputs": {
+          "v1_net_float_ratio_pct": 20.86,
+          "v2_lockup_ratio_pct": 42.93,
+          "v3_long_term_lockup_pct": 15.29,
+          "v4_vc_overhang_ratio_pct": 54.76,
+          "v5_retail_comp_rate": 41.4,
+          "v5_retail_deposit_trillion": 0.06,
+          "v6_inst_comp_rate": 217.02,
+          "v7_pre5d_market_temp_pct": 3.32,
+          "offering_price_krw": 6000,
+          "net_float_eok": 179.9
+        },
+        "close_p10": -28.81,
+        "close_p25": -22.7,
+        "close_p50": 9.0,
+        "close_p75": 34.99,
+        "close_p90": 45.8,
+        "close_positive_count": 8,
+        "close_positive_rate_pct": 53.3,
+        "rel_turnover_p25": 330.5,
+        "rel_turnover_p50": 553.9,
+        "rel_turnover_p75": 823.9,
+        "y1_p25": -146.6,
+        "y1_p50": 102.6,
+        "y1_p75": 155.2,
+        "y4c_p25": -2161100.0,
+        "y4c_p50": 720003.0,
+        "y4c_p75": 7556677.0,
+        "bear_fade_count": 11,
+        "bear_fade_rate_pct": 73.3,
+        "bull_hold_count": 4,
+        "bull_hold_rate_pct": 26.7,
+        "intraday_shape_dominant": "BEAR_FADE",
+        "top3_codes": [
+          {
+            "code": "451760",
+            "name": "컨텍",
+            "sim": 88.7
+          },
+          {
+            "code": "476060",
+            "name": "온코닉테라퓨틱스",
+            "sim": 86.6
+          },
+          {
+            "code": "261520",
+            "name": "이지스",
+            "sim": 86.3
+          }
+        ]
+      },
+      "actual": {
+        "stock_code": "273940",
+        "corp_name": "데스틴파워",
+        "market_type": "KOSDAQ",
+        "listing_date": "2026-12-22",
+        "offering_price_krw": 6000,
+        "day1_open_krw": 17310,
+        "day1_high_krw": 18490,
+        "day1_low_krw": 8500,
+        "day1_close_krw": 8670,
+        "open_return_pct": 188.5,
+        "high_return_pct": 208.17,
+        "low_return_pct": 41.67,
+        "close_return_pct": 44.5,
+        "close_alpha_pct": 46.47,
+        "benchmark_return_pct": -1.97,
+        "upper_wick_pct": 53.11,
+        "day1_trade_value_eok": 10319.3,
+        "rel_turnover_pct": 2548.0,
+        "vwap_premium_pct": 125.18,
+        "net_float_ratio_pct": 20.86,
+        "net_float_amount_eok": 179.9,
+        "lockup_ratio_pct": 42.93,
+        "long_term_lockup_pct": 15.29,
+        "vc_overhang_ratio_pct": 54.76,
+        "retail_comp_rate": 41.4,
+        "inst_comp_rate": 217.0,
+        "pre5d_market_temp_pct": 3.32,
+        "i3_deposit_to_netfloat_mult": 3.5,
+        "y1_net_float_close_gain_eok": 80.0,
+        "y2_offering_close_gain_eok": 53.4,
+        "y3a_cap_eff_per_100eok": 0.431,
+        "y4a_per_share_gain_krw": 2670,
+        "y4c_per_100m_deposit_gain_krw": 2150797,
+        "intraday_shape": "BEAR_FADE"
+      },
+      "deviation_tags": [
+        {
+          "key": "macro_tailwind",
+          "label": "거시지수 강세 동조 (V7 +3.32%)",
+          "tone": "pos"
+        },
+        {
+          "key": "weak_deposit",
+          "label": "청약수요 부진 (I3 3.5배)",
+          "tone": "warn"
+        },
+        {
+          "key": "turnover_surge",
+          "label": "장중 수급집중 (회전율 기준선 대비 +360%)",
+          "tone": "pos"
+        }
+      ],
+      "direction_match": true,
+      "in_p10_p90": true,
+      "in_iqr": false,
+      "shape_match": true,
+      "turnover_diff_pct": 360.0
+    },
+    {
       "stock_code": "480200",
       "post_code": "000015",
       "corp_name": "인터엑스",
@@ -318,7 +463,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 228,
         "peer_count": 15,
         "weights": {
@@ -457,7 +602,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 227,
         "peer_count": 15,
         "weights": {
@@ -596,7 +741,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 226,
         "peer_count": 15,
         "weights": {
@@ -730,7 +875,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 225,
         "peer_count": 15,
         "weights": {
@@ -869,7 +1014,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 224,
         "peer_count": 15,
         "weights": {
@@ -1008,7 +1153,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 223,
         "peer_count": 15,
         "weights": {
@@ -1147,7 +1292,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 221,
         "peer_count": 15,
         "weights": {
@@ -1286,7 +1431,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 219,
         "peer_count": 15,
         "weights": {
@@ -1425,7 +1570,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 218,
         "peer_count": 15,
         "weights": {
@@ -1564,7 +1709,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 215,
         "peer_count": 15,
         "weights": {
@@ -1693,7 +1838,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 214,
         "peer_count": 15,
         "weights": {
@@ -1832,7 +1977,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 212,
         "peer_count": 15,
         "weights": {
@@ -1966,7 +2111,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 212,
         "peer_count": 15,
         "weights": {
@@ -2100,7 +2245,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 211,
         "peer_count": 15,
         "weights": {
@@ -2239,7 +2384,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 208,
         "peer_count": 15,
         "weights": {
@@ -2378,7 +2523,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 207,
         "peer_count": 15,
         "weights": {
@@ -2512,7 +2657,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 206,
         "peer_count": 15,
         "weights": {
@@ -2651,7 +2796,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 203,
         "peer_count": 15,
         "weights": {
@@ -2790,7 +2935,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 202,
         "peer_count": 15,
         "weights": {
@@ -2919,7 +3064,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-21T16:35:06+09:00",
+        "captured_at": "2026-12-22T16:35:07+09:00",
         "pool_size": 201,
         "peer_count": 15,
         "weights": {
