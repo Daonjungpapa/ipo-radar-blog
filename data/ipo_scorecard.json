@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-22 16:35",
-  "updated_iso": "2026-12-22T16:35:07+09:00",
+  "updated": "2026-12-23 16:35",
+  "updated_iso": "2026-12-23T16:35:09+09:00",
   "model_version": "v4.0-blend",
   "weights": {
     "v1_net_float_ratio": 17.04,
@@ -11,38 +11,38 @@
     "v6_inst_comp_rate": 6.7,
     "v7_pre5d_market_temp": 4.0
   },
-  "pool_size": 230,
-  "pool_period": "2023-06-30 ~ 2026-12-22",
+  "pool_size": 231,
+  "pool_period": "2023-06-30 ~ 2026-12-23",
   "causal_1y": {
-    "n": 58,
-    "period": "2025-12-21 ~ 2026-12-22",
-    "direction_hits": 46,
-    "direction_rate_pct": 79.3,
-    "p10_p90_hits": 34,
-    "p10_p90_rate_pct": 58.6,
-    "shape_hits": 45,
-    "shape_rate_pct": 77.6,
-    "rel_turnover_rank_ic": 0.5342,
-    "close_p50_rank_ic": 0.5394,
-    "y1_rank_ic": 0.459,
-    "high_freq_n": 38,
-    "high_freq_pos_rate_pct": 78.9,
+    "n": 59,
+    "period": "2025-12-22 ~ 2026-12-23",
+    "direction_hits": 47,
+    "direction_rate_pct": 79.7,
+    "p10_p90_hits": 35,
+    "p10_p90_rate_pct": 59.3,
+    "shape_hits": 46,
+    "shape_rate_pct": 78.0,
+    "rel_turnover_rank_ic": 0.5522,
+    "close_p50_rank_ic": 0.533,
+    "y1_rank_ic": 0.4524,
+    "high_freq_n": 39,
+    "high_freq_pos_rate_pct": 79.5,
     "low_freq_n": 17,
     "low_freq_pos_rate_pct": 35.3
   },
   "tracked_summary": {
-    "count": 21,
+    "count": 22,
     "transfer_count": 1,
     "live_frozen_count": 0,
-    "retro_backtest_count": 21,
-    "direction_hits": 16,
-    "direction_rate_pct": 76.2,
-    "p10_p90_hits": 12,
-    "p10_p90_rate_pct": 57.1,
-    "iqr_hits": 7,
-    "iqr_rate_pct": 33.3,
-    "shape_hits": 15,
-    "shape_rate_pct": 71.4,
+    "retro_backtest_count": 22,
+    "direction_hits": 17,
+    "direction_rate_pct": 77.3,
+    "p10_p90_hits": 13,
+    "p10_p90_rate_pct": 59.1,
+    "iqr_hits": 8,
+    "iqr_rate_pct": 36.4,
+    "shape_hits": 16,
+    "shape_rate_pct": 72.7,
     "deviation_tag_summary": [
       {
         "key": "high_lockup_defense",
@@ -52,21 +52,21 @@
       {
         "key": "high_float_pressure",
         "label": "고유통 매물압박 (V1 ≥ 28%)",
-        "count": 9
+        "count": 10
       },
       {
         "key": "low_lockup_supply",
         "label": "저확약 단기출회 (V2 < 20%)",
-        "count": 8
-      },
-      {
-        "key": "turnover_surge",
-        "label": "장중 수급집중 (+30%↑ 초과회전)",
-        "count": 8
+        "count": 9
       },
       {
         "key": "deposit_surge",
         "label": "증거금 초과수요 (I3 ≥ 90배)",
+        "count": 9
+      },
+      {
+        "key": "turnover_surge",
+        "label": "장중 수급집중 (+30%↑ 초과회전)",
         "count": 8
       },
       {
@@ -75,13 +75,13 @@
         "count": 6
       },
       {
-        "key": "weak_deposit",
-        "label": "청약수요 부진 (I3 < 10배)",
-        "count": 5
+        "key": "iqr_close_fit",
+        "label": "종가 핵심 기준선(IQR) 안착",
+        "count": 6
       },
       {
-        "key": "macro_tailwind",
-        "label": "거시지수 강세 동조 (V7 ≥ +3%)",
+        "key": "weak_deposit",
+        "label": "청약수요 부진 (I3 < 10배)",
         "count": 5
       }
     ]
@@ -93,12 +93,14 @@
     "000038",
     "000116",
     "000190",
+    "000519",
     "0010S0",
     "0012G0",
     "0015M0",
     "0053F0",
     "0091L0",
     "0153R0",
+    "0159M0",
     "0161M0",
     "0162D0",
     "0175C0",
@@ -117,6 +119,15 @@
     "498150"
   ],
   "by_slug": {
+    "20261212-000519-엠디에스코리아": {
+      "stock_code": "0159M0",
+      "listing_date": "2026-12-23",
+      "close_return_pct": 27.83,
+      "rel_turnover_pct": 2051.8,
+      "y1_eok": 66.3,
+      "feedback_mode": "RETRO_BACKTEST",
+      "direction_match": true
+    },
     "20261209-000190-데스틴파워": {
       "stock_code": "273940",
       "listing_date": "2026-12-22",
@@ -318,6 +329,145 @@
   },
   "tracked_items": [
     {
+      "stock_code": "0159M0",
+      "post_code": "000519",
+      "corp_name": "엠디에스코리아",
+      "slug": "20261212-000519-엠디에스코리아",
+      "rel": "/posts/20261212-000519-엠디에스코리아/",
+      "feedback_anchor": "/posts/20261212-000519-엠디에스코리아/#post-listing-feedback",
+      "listing_date": "2026-12-23",
+      "market_type": "KOSDAQ",
+      "feedback_mode": "RETRO_BACKTEST",
+      "pre": {
+        "model_version": "v4.0-blend",
+        "captured_at": "2026-12-23T16:35:09+09:00",
+        "pool_size": 230,
+        "peer_count": 15,
+        "weights": {
+          "v1_net_float_ratio": 17.04,
+          "v2_lockup_ratio": 8.98,
+          "v3_long_term_lockup": 15.4,
+          "v4_vc_overhang": 13.01,
+          "v5_retail_momentum": 34.87,
+          "v6_inst_comp_rate": 6.7,
+          "v7_pre5d_market_temp": 4.0
+        },
+        "inputs": {
+          "v1_net_float_ratio_pct": 29.22,
+          "v2_lockup_ratio_pct": 10.58,
+          "v3_long_term_lockup_pct": 9.05,
+          "v4_vc_overhang_ratio_pct": 0.0,
+          "v5_retail_comp_rate": 1795.6,
+          "v5_retail_deposit_trillion": 5.81,
+          "v6_inst_comp_rate": 879.92,
+          "v7_pre5d_market_temp_pct": 1.33,
+          "offering_price_krw": 11500,
+          "net_float_eok": 238.2
+        },
+        "close_p10": 7.71,
+        "close_p25": 27.25,
+        "close_p50": 81.67,
+        "close_p75": 165.1,
+        "close_p90": 250.12,
+        "close_positive_count": 14,
+        "close_positive_rate_pct": 93.3,
+        "rel_turnover_p25": 812.8,
+        "rel_turnover_p50": 985.2,
+        "rel_turnover_p75": 1606.5,
+        "y1_p25": 115.7,
+        "y1_p50": 299.9,
+        "y1_p75": 418.7,
+        "y4c_p25": 35512.0,
+        "y4c_p50": 155432.0,
+        "y4c_p75": 225452.0,
+        "bear_fade_count": 10,
+        "bear_fade_rate_pct": 66.7,
+        "bull_hold_count": 5,
+        "bull_hold_rate_pct": 33.3,
+        "intraday_shape_dominant": "BEAR_FADE",
+        "top3_codes": [
+          {
+            "code": "453860",
+            "name": "에이에스텍",
+            "sim": 86.3
+          },
+          {
+            "code": "475430",
+            "name": "키스트론",
+            "sim": 86.3
+          },
+          {
+            "code": "463480",
+            "name": "모티브링크",
+            "sim": 84.5
+          }
+        ]
+      },
+      "actual": {
+        "stock_code": "0159M0",
+        "corp_name": "엠디에스코리아",
+        "market_type": "KOSDAQ",
+        "listing_date": "2026-12-23",
+        "offering_price_krw": 11500,
+        "day1_open_krw": 23500,
+        "day1_high_krw": 26500,
+        "day1_low_krw": 14330,
+        "day1_close_krw": 14700,
+        "open_return_pct": 104.35,
+        "high_return_pct": 130.43,
+        "low_return_pct": 24.61,
+        "close_return_pct": 27.83,
+        "close_alpha_pct": 28.33,
+        "benchmark_return_pct": -0.5,
+        "upper_wick_pct": 44.53,
+        "day1_trade_value_eok": 8397.8,
+        "rel_turnover_pct": 2051.8,
+        "vwap_premium_pct": 71.82,
+        "net_float_ratio_pct": 29.22,
+        "net_float_amount_eok": 238.2,
+        "lockup_ratio_pct": 10.58,
+        "long_term_lockup_pct": 9.05,
+        "vc_overhang_ratio_pct": 0.0,
+        "retail_comp_rate": 1795.6,
+        "inst_comp_rate": 879.9,
+        "pre5d_market_temp_pct": 1.33,
+        "i3_deposit_to_netfloat_mult": 243.8,
+        "y1_net_float_close_gain_eok": 66.3,
+        "y2_offering_close_gain_eok": 72.0,
+        "y3a_cap_eff_per_100eok": 0.331,
+        "y4a_per_share_gain_krw": 3200,
+        "y4c_per_100m_deposit_gain_krw": 30994,
+        "intraday_shape": "BEAR_FADE"
+      },
+      "deviation_tags": [
+        {
+          "key": "iqr_close_fit",
+          "label": "종가 핵심 기준선(IQR) 안착",
+          "tone": "neutral"
+        },
+        {
+          "key": "high_float_pressure",
+          "label": "고유통 매물압박 (V1 29.2%)",
+          "tone": "warn"
+        },
+        {
+          "key": "low_lockup_supply",
+          "label": "저확약 단기출회 (V2 10.6%)",
+          "tone": "warn"
+        },
+        {
+          "key": "deposit_surge",
+          "label": "증거금 초과수요 (I3 243.8배)",
+          "tone": "pos"
+        }
+      ],
+      "direction_match": true,
+      "in_p10_p90": true,
+      "in_iqr": true,
+      "shape_match": true,
+      "turnover_diff_pct": 108.3
+    },
+    {
       "stock_code": "273940",
       "post_code": "000190",
       "corp_name": "데스틴파워",
@@ -329,7 +479,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 229,
         "peer_count": 15,
         "weights": {
@@ -463,7 +613,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 228,
         "peer_count": 15,
         "weights": {
@@ -602,7 +752,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 227,
         "peer_count": 15,
         "weights": {
@@ -741,7 +891,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 226,
         "peer_count": 15,
         "weights": {
@@ -875,7 +1025,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 225,
         "peer_count": 15,
         "weights": {
@@ -1014,7 +1164,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 224,
         "peer_count": 15,
         "weights": {
@@ -1153,7 +1303,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 223,
         "peer_count": 15,
         "weights": {
@@ -1292,7 +1442,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 221,
         "peer_count": 15,
         "weights": {
@@ -1431,7 +1581,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 219,
         "peer_count": 15,
         "weights": {
@@ -1570,7 +1720,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 218,
         "peer_count": 15,
         "weights": {
@@ -1709,7 +1859,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 215,
         "peer_count": 15,
         "weights": {
@@ -1838,7 +1988,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 214,
         "peer_count": 15,
         "weights": {
@@ -1977,7 +2127,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 212,
         "peer_count": 15,
         "weights": {
@@ -2111,7 +2261,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 212,
         "peer_count": 15,
         "weights": {
@@ -2245,7 +2395,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 211,
         "peer_count": 15,
         "weights": {
@@ -2384,7 +2534,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 208,
         "peer_count": 15,
         "weights": {
@@ -2523,7 +2673,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 207,
         "peer_count": 15,
         "weights": {
@@ -2657,7 +2807,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 206,
         "peer_count": 15,
         "weights": {
@@ -2796,7 +2946,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 203,
         "peer_count": 15,
         "weights": {
@@ -2935,7 +3085,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 202,
         "peer_count": 15,
         "weights": {
@@ -3064,7 +3214,7 @@
       "feedback_mode": "RETRO_BACKTEST",
       "pre": {
         "model_version": "v4.0-blend",
-        "captured_at": "2026-12-22T16:35:07+09:00",
+        "captured_at": "2026-12-23T16:35:09+09:00",
         "pool_size": 201,
         "peer_count": 15,
         "weights": {
