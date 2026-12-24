@@ -1,4 +1,14 @@
 {
+  "0158J0": {
+    "listing_date": "2026-12-24",
+    "mode": "intraday_actual",
+    "file": "/data/ipo_intraday/2026-12-24_0158J0.json"
+  },
+  "000033": {
+    "listing_date": "2026-12-24",
+    "mode": "intraday_actual",
+    "file": "/data/ipo_intraday/2026-12-24_0158J0.json"
+  },
   "0159M0": {
     "listing_date": "2026-12-23",
     "mode": "intraday_actual",
